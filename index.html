@@ -327,11 +327,18 @@ const tick=()=>{const d=new Date();$("#clock").textContent=d.toLocaleDateString(
 tick();setInterval(tick,1000);
 
 // ---------- REVEAL + MENÚ ACTIVO ----------
+// Aparición: umbral 0, así los paneles muy altos (certificados en móvil) también se muestran
 const io=new IntersectionObserver(es=>es.forEach(e=>{
-  if(e.isIntersecting){e.target.classList.add("in");
-    document.querySelectorAll("#menu a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));}
-}),{threshold:.2});
+  if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}
+}),{threshold:0,rootMargin:"0px 0px -5% 0px"});
 document.querySelectorAll(".reveal").forEach(s=>io.observe(s));
+
+// Menú activo: la sección que cruza la franja central de la pantalla
+const ioMenu=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting)
+    document.querySelectorAll("#menu a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));
+}),{threshold:0,rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll(".reveal").forEach(s=>ioMenu.observe(s));
 
 // ---------- ARRANQUE (IPL) ----------
 const boot=$("#boot"),name=$("#name"),role=$("#role");
