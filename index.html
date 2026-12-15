@@ -1,731 +1,369 @@
 <!DOCTYPE html>
-<html class="dark" lang="es">
+<html lang="es">
 <head>
-    <meta charset="utf-8"/>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>&lt;DevPort /&gt; | Mainframe to Modern</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-    <script id="tailwind-config">
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            "colors": {
-                    "on-primary-fixed-variant": "#5516be",
-                    "inverse-primary": "#6d3bd7",
-                    "surface-bright": "#343941",
-                    "on-secondary-container": "#002b4d",
-                    "on-error": "#690005",
-                    "primary-container": "#a078ff",
-                    "secondary": "#9fcaff",
-                    "inverse-surface": "#dee2ec",
-                    "surface-container-highest": "#30353d",
-                    "on-surface": "#dee2ec",
-                    "on-primary": "#3c0091",
-                    "on-secondary-fixed": "#001d36",
-                    "surface": "#0f141b",
-                    "on-primary-container": "#340080",
-                    "on-tertiary-fixed-variant": "#44474e",
-                    "surface-container-low": "#171c23",
-                    "on-background": "#dee2ec",
-                    "surface-dim": "#0f141b",
-                    "on-secondary-fixed-variant": "#00497d",
-                    "secondary-fixed": "#d1e4ff",
-                    "tertiary-container": "#8e9099",
-                    "on-tertiary": "#2e3037",
-                    "on-secondary": "#003258",
-                    "on-tertiary-container": "#272a30",
-                    "error": "#ffb4ab",
-                    "outline": "#958ea0",
-                    "primary-fixed-dim": "#d0bcff",
-                    "tertiary": "#c4c6cf",
-                    "surface-container": "#1b2027",
-                    "surface-variant": "#30353d",
-                    "surface-tint": "#d0bcff",
-                    "surface-container-lowest": "#090f15",
-                    "primary": "#d0bcff",
-                    "outline-variant": "#494454",
-                    "tertiary-fixed": "#e1e2eb",
-                    "on-primary-fixed": "#23005c",
-                    "surface-container-high": "#252a32",
-                    "on-tertiary-fixed": "#191c22",
-                    "on-surface-variant": "#cbc3d7",
-                    "error-container": "#93000a",
-                    "tertiary-fixed-dim": "#c4c6cf",
-                    "inverse-on-surface": "#2c3138",
-                    "secondary-fixed-dim": "#9fcaff",
-                    "on-error-container": "#ffdad6",
-                    "background": "#0f141b",
-                    "primary-fixed": "#e9ddff",
-                    "secondary-container": "#3a95e8"
-            },
-            "borderRadius": {
-                    "DEFAULT": "0.25rem",
-                    "lg": "0.5rem",
-                    "xl": "0.75rem",
-                    "full": "9999px"
-            },
-            "spacing": {
-                    "lg": "2.5rem",
-                    "xs": "0.5rem",
-                    "unit": "4px",
-                    "container-max": "1200px",
-                    "sm": "1rem",
-                    "gutter": "1.5rem",
-                    "md": "1.5rem",
-                    "xl": "4rem"
-            },
-            "fontFamily": {
-                    "body-md": ["Inter"],
-                    "code": ["Monospace"],
-                    "label-md": ["Space Grotesk"],
-                    "body-lg": ["Inter"],
-                    "h1": ["Space Grotesk"],
-                    "h2": ["Space Grotesk"],
-                    "h3": ["Space Grotesk"]
-            },
-            "fontSize": {
-                    "body-md": ["1rem", {"lineHeight": "1.5", "fontWeight": "400"}],
-                    "code": ["0.9rem", {"lineHeight": "1.5", "fontWeight": "400"}],
-                    "label-md": ["0.875rem", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
-                    "body-lg": ["1.125rem", {"lineHeight": "1.6", "fontWeight": "400"}],
-                    "h1": ["3.5rem", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
-                    "h2": ["2.25rem", {"lineHeight": "1.2", "fontWeight": "600"}],
-                    "h3": ["1.5rem", {"lineHeight": "1.4", "fontWeight": "600"}]
-            }
-          },
-        },
-      }
-    </script>
-    <style>
-      .material-symbols-outlined {
-        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-      }
-      body {
-        background-color: #0f141b;
-        color: #dee2ec;
-        min-height: max(884px, 100dvh);
-      }
-      .glass-card {
-        background: rgba(22, 27, 34, 0.7);
-        backdrop-filter: blur(12px);
-        border: 1px solid #30363D;
-      }
-      .hover-glow:hover {
-        border-color: #3a95e8;
-        box-shadow: 0 0 15px rgba(58, 149, 232, 0.3);
-      }
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>&lt;DevPort /&gt; | Mainframe to Modern</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&amp;family=IBM+Plex+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#020a04;--g:#3dff7a;--gd:#1c9c48;--gf:#0b3d1c;--am:#ffb627;--bl:#6fb5ff;--rd:#ff5d5d}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--g);font:19px/1.45 'VT323','IBM Plex Mono',monospace;padding:64px 0 96px;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);box-shadow:inset 0 0 140px rgba(0,0,0,.65)}
+::selection{background:var(--g);color:#000}
+a{color:var(--bl);text-decoration:none}a:hover{background:var(--bl);color:#000}
+.glow{text-shadow:0 0 6px rgba(61,255,122,.55)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:#000;border-bottom:2px double var(--gd);height:48px}
+nav .wrap{display:flex;align-items:center;gap:18px;height:100%}
+.brand{color:var(--am);white-space:nowrap}
+.menu{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.menu a{color:var(--g);padding:0 8px;white-space:nowrap}
+.menu a.on{background:var(--g);color:#000}
+.menu a:hover{background:var(--gd);color:#000}
+#clock{color:var(--gd);white-space:nowrap}
+/* boot */
+#boot{position:fixed;inset:0;background:#000;z-index:100;padding:28px;white-space:pre-wrap;font-size:20px;cursor:pointer}
+#boot small{color:var(--gd);display:block;margin-top:18px}
+/* panels */
+.panel{border:2px double var(--gd);margin:34px 0;padding:22px 20px 20px;position:relative;background:rgba(61,255,122,.025)}
+.panel>h2{position:absolute;top:-15px;left:14px;background:var(--bg);padding:0 10px;font:inherit;font-size:24px;color:var(--am)}
+.panel>h2::before{content:"// "}
+.reveal{opacity:0;transform:translateY(8px);transition:.5s}.reveal.in{opacity:1;transform:none}
+.field{color:var(--bl)}
+.hero{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:center}
+h1{font:inherit;font-size:clamp(34px,6vw,60px);line-height:1;color:var(--g);margin:8px 0}
+.sub{font-size:25px;color:var(--am);margin-bottom:14px}
+.cur::after{content:"█";animation:bl 1s steps(1) infinite;margin-left:3px}
+@keyframes bl{50%{opacity:0}}
+.bio{font-family:'IBM Plex Mono',monospace;font-size:14px;line-height:1.7;color:#a8f5c1;max-width:70ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{border:1px solid var(--gd);padding:0 8px;color:var(--g);font-size:17px}
+.tag::before{content:"[";color:var(--gd)}.tag::after{content:"]";color:var(--gd)}
+.tags .tag:hover{background:var(--g);color:#000}
+.badge{display:inline-block;background:var(--g);color:#000;padding:0 10px}
+.photo{justify-self:center;width:min(320px,80%);aspect-ratio:1;border:2px solid var(--g);padding:6px;position:relative;box-shadow:0 0 24px rgba(61,255,122,.3)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.card{border:1px solid var(--gd);padding:16px;transition:.2s}
+.card:hover{border-color:var(--g);box-shadow:0 0 14px rgba(61,255,122,.25);transform:translateY(-3px)}
+.card h3{font:inherit;font-size:23px;color:var(--g);margin-bottom:4px}
+.card p{font-family:'IBM Plex Mono',monospace;font-size:13px;color:#a8f5c1;margin:8px 0 12px}
+.meta{color:var(--bl)}.dim{color:var(--gd)}
+/* certs */
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+.bar input{flex:1;min-width:200px;background:#000;border:1px solid var(--gd);color:var(--g);font:inherit;padding:2px 10px;outline:none}
+.bar input:focus{border-color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.cert .no{color:var(--am)}
+.proj img{width:100%;height:240px;object-fit:cover;border:1px solid var(--gd);filter:grayscale(1) sepia(1) hue-rotate(75deg) saturate(2.4) brightness(.8);transition:.5s}
+.proj:hover img{filter:none}
+.lang{display:flex;gap:18px;flex-wrap:wrap}
+.lang .card{min-width:240px}
+.btn{display:inline-block;border:2px solid var(--g);padding:2px 16px;margin:6px 10px 0 0;color:var(--g)}
+.btn:hover{background:var(--g);color:#000}
+.btn.big{background:var(--g);color:#000}.btn.big:hover{background:var(--am);border-color:var(--am)}
+footer{text-align:center;color:var(--gd);padding:30px 18px 10px}
+footer a{margin:0 12px}
+/* command line */
+#cmd{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#000;border-top:2px double var(--gd);padding:6px 0}
+#cmd .row{display:flex;gap:10px;align-items:center}
+#cmd input{flex:1;background:transparent;border:0;outline:0;color:var(--g);font:inherit;caret-color:var(--g)}
+#msg{color:var(--am);min-height:1.45em;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf{color:var(--gd);font-size:16px;white-space:nowrap;overflow:hidden}
+.pf b{color:var(--bl);font-weight:400}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.photo{order:-1;margin-bottom:24px}#clock,.pf{display:none}body{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
-      /* Estilos específicos para el despliegue del menú móvil */
-      @media (max-width: 767px) {
-        #mobile-menu {
-          display: none; /* Oculto por defecto */
-          flex-direction: column;
-          position: absolute;
-          top: 64px; /* Altura del nav */
-          left: 0;
-          width: 100%;
-          background: #0f141b;
-          padding: 1.5rem;
-          border-bottom: 1px solid rgba(73, 68, 84, 0.3);
-          z-index: 40;
-        }
-        #mobile-menu.show {
-          display: flex; /* Se muestra al añadir la clase 'show' */
-        }
-      }
-    </style>
+/* login TSO */
+.am{color:var(--am)}.bl{color:var(--bl)}
+.inp{display:inline-block;min-width:14ch;border-bottom:1px solid var(--gd);color:var(--g)}
+.hit{background:var(--g);color:#000;padding:0 8px}
+.lg{font:inherit;white-space:pre-wrap;max-width:900px;margin:0 auto;line-height:1.35}
+/* cursor en cruz 3270 */
+.xh,.xh *{cursor:none!important}
+#xv,#xh,#xd{position:fixed;top:0;left:0;pointer-events:none;z-index:200;display:none;opacity:0;transition:opacity .2s}
+.xh #xv,.xh #xh,.xh #xd{display:block}
+.mv #xv,.mv #xh,.mv #xd{opacity:1}
+#xv{width:1px;height:100vh;background:rgba(61,255,122,.4);box-shadow:0 0 6px var(--g)}
+#xh{height:1px;width:100vw;background:rgba(61,255,122,.4);box-shadow:0 0 6px var(--g)}
+#xd{width:16px;height:16px;margin:-8px 0 0 -8px;border:2px solid var(--g);transition:width .12s,height .12s,margin .12s,background .12s}
+#xd.on{width:30px;height:30px;margin:-15px 0 0 -15px;background:rgba(61,255,122,.22)}
+#xd.clk{background:var(--g)}
+/* carrusel */
+.car{position:relative;overflow:hidden}
+.car img{display:block;transition:opacity .18s,filter .5s}
+.nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;background:rgba(0,0,0,.75);border:2px solid var(--g);color:var(--g);font:inherit;font-size:22px;width:38px;height:56px;padding:0}
+.nav:hover{background:var(--g);color:#000}
+.prev{left:0}.next{right:0}
+.cnt{position:absolute;top:8px;right:8px;background:#000;border:1px solid var(--gd);padding:0 8px;font-size:16px;color:var(--am)}
+.dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:8px}
+.dots i{width:12px;height:12px;border:1px solid var(--g);background:#000}
+.dots i.on{background:var(--g)}
+.car.single .nav,.car.single .cnt,.car.single .dots{display:none}
+</style>
 </head>
-<body class="font-body-md text-body-md overflow-x-hidden selection:bg-primary/30 selection:text-primary">
+<body>
 
-<!-- TopAppBar Section -->
-<nav class="fixed top-0 w-full z-50 backdrop-blur-xl bg-surface/70 border-b border-outline-variant/30 shadow-sm h-16">
-    <div class="flex justify-between items-center h-full px-gutter max-w-container-max mx-auto">
-        <div class="flex items-center gap-xs">
-            <span class="material-symbols-outlined text-secondary-container" data-icon="terminal">terminal</span>
-            <span class="font-h3 text-h3 font-bold text-secondary-container dark:text-secondary">Portfolio Mario Guerrero</span>
-        </div>
+<div id="boot"></div>
+<div id="xv"></div><div id="xh"></div><div id="xd"></div>
 
-        <!-- Menú Desktop y Mobile (Contenedor común) -->
-        <div id="mobile-menu" class="hidden md:flex gap-md">
-            <a class="font-label-md text-label-md text-primary dark:text-primary font-bold border-b-2 border-primary pb-1" href="#perfil">Perfil</a>
-            <a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors" href="#estudios">Estudios</a>
-            <a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors" href="#experiencia">Experiencia</a>
-            <a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors" href="#certificados">Certificados</a>
-            <a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors" href="#proyectos">Proyectos</a>
-            <a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors" href="#contacto">Contacto</a>
-        </div>
+<nav><div class="wrap">
+  <span class="brand glow">▌Portfolio Mario Guerrero</span>
+  <div class="menu" id="menu">
+    <a href="#perfil">Perfil</a><a href="#estudios">Estudios</a><a href="#experiencia">Experiencia</a><a href="#certificados">Certificados</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a>
+  </div>
+  <span id="clock"></span>
+</div></nav>
 
-        <!-- Botón Hamburguesa -->
-        <button id="hamburger-btn" class="md:hidden text-secondary">
-            <span class="material-symbols-outlined" data-icon="menu">menu</span>
-        </button>
+<main class="wrap">
+
+<section class="panel reveal" id="perfil" style="margin-top:44px">
+  <h2>PERFIL</h2>
+  <div class="hero">
+    <div>
+      <span class="badge">Mainframe Modernist</span>
+      <h1 class="glow cur" id="name">Mario Guerrero Salinero</h1>
+      <div class="sub" id="role">Desarrollador de Aplicaciones Web Especializado en Mainframe</div>
+      <p class="bio">Soy Mario Guerrero Salinero, Técnico Superior en Desarrollo de Aplicaciones Web (DAW) con especialización en entornos Mainframe. He recibido formación avanzada en COBOL, JCL, CICS, DB2 y SQL, que me ha permitido adquirir habilidades sólidas en programación y gestión de datos en sistemas de aseguradoras. Durante mis prácticas en NTT DATA trabajé en proyectos para Mapfre, desarrollando y optimizando aplicaciones mainframe con tecnologías como COBOL, DB2, JCL, ganando experiencia en entornos de alta exigencia. También manejo lenguajes y frameworks modernos como Java, PHP, JavaScript, HTML5, CSS3, NodeJS, React, así como bases de datos SQL y NoSQL. He desarrollado proyectos para web, móvil y escritorio, demostrando versatilidad y capacidad de adaptación. Soy una persona proactiva, organizada y orientada a resolver problemas, con habilidades para trabajar en equipo y comunicarme eficazmente, siempre comprometido con los objetivos del proyecto.</p>
+      <div class="tags" id="skills"></div>
     </div>
-</nav>
+    <div class="photo"><img alt="Profile Photo" src="yo.png"/></div>
+  </div>
+</section>
 
-<main class="pt-24 space-y-xl">
-    <!-- Profile Section -->
-    <section class="max-w-container-max mx-auto px-gutter" id="perfil">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-center">
-            <div class="lg:col-span-7 space-y-md">
-                <div class="inline-flex items-center gap-xs px-sm py-xs bg-secondary-container/10 border border-secondary-container rounded-full text-secondary">
-                    <span class="material-symbols-outlined text-[16px]" data-icon="terminal" data-weight="fill" style="font-variation-settings: 'FILL' 1;">terminal</span>
-                    <span class="font-label-md text-label-md">Mainframe Modernist</span>
-                </div>
-                <h1 class="font-h1 text-h1 text-on-surface">Mario Guerrero Salinero</h1>
-                <h2 class="font-h2 text-h3 text-primary-container">
-                        Desarrollador de Aplicaciones Web Especializado en Mainframe
-                </h2>
-                <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
-                        Soy Mario Guerrero Salinero, Técnico Superior en Desarrollo de Aplicaciones Web (DAW) con especialización en 
-                        entornos Mainframe. He recibido formación avanzada en COBOL, JCL, CICS, DB2 y SQL, que me ha permitido adquirir 
-                        habilidades sólidas en programación y gestión de datos en sistemas de aseguradoras. Durante mis 
-                        prácticas en NTT DATA trabajé en proyectos para una gran aseguradora, desarrollando y optimizando aplicaciones mainframe con 
-                        tecnologías como COBOL, DB2, JCL, ganando experiencia en entornos de alta exigencia. También manejo lenguajes 
-                        y frameworks modernos como Java, PHP, JavaScript, HTML5, CSS3, NodeJS, React, así como bases de datos SQL y NoSQL. 
-                        He desarrollado proyectos para web, móvil y escritorio, demostrando versatilidad y capacidad de adaptación. Soy 
-                        una persona proactiva, organizada y orientada a resolver problemas, con habilidades para trabajar en equipo y 
-                        comunicarme eficazmente, siempre comprometido con los objetivos del proyecto.
-                </p>
-                <div class="flex flex-wrap gap-xs pt-md">
-                    <span class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md">Java</span>
-                    <span class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md">PHP</span>
-                    <span class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md">JavaScript</span>
-                    <span class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md">COBOL</span>
-                    <span class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md">JCL</span>
-                    <span class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md">CICS</span>
-                    <span class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md">DB2</span>
-                    <span class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md">React</span>
-                    <span class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md">NodeJS</span>
-                    <span class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md">GitHub</span>
-                    <span class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md">HTML5</span>
-                    <span class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md">CSS3</span>
-                    <span class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md">MySQL</span>
-                    <span class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md">MongoDB</span>
-                    <span class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md">VSCode</span>
-                    <span class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md">Intellij</span>
-                    <span class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md">Mainframe</span>
-                </div>
-            </div>
-            <div class="lg:col-span-5 flex justify-center order-first lg:order-last">
-                <div class="relative group">
-                    <div class="absolute -inset-1 bg-gradient-to-r from-primary-container to-secondary-container rounded-full blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
-                    <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-full border-4 border-primary-container overflow-hidden p-1 bg-surface">
-                        <img alt="Profile Photo" class="w-full h-full object-cover rounded-full" src="yo.png"/>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="panel reveal" id="estudios">
+  <h2>TRAYECTORIA ACADÉMICA</h2>
+  <div class="cols"><div class="card">
+    <div class="meta">2024 - 2026</div>
+    <h3>Grado Superior de Desarrollo de Aplicaciones Web</h3>
+    <div class="meta">I.E.S Suarez de Figueroa</div>
+    <p>Técnico Superior en Desarrollo de Aplicaciones Web, con conocimientos en desarrollo web frontend y backend, bases de datos SQL y tecnologías como HTML, CSS, JavaScript y PHP. Además, conocimientos complementarios en entorno mainframe con JCL, DB2 y COBOL.</p>
+  </div></div>
+</section>
 
-    <!-- Studies Section -->
-    <section class="bg-surface-container-low py-xl" id="estudios">
-        <div class="max-w-container-max mx-auto px-gutter">
-            <div class="flex items-center gap-sm mb-lg">
-                <div class="w-12 h-1 text-primary-container bg-primary-container"></div>
-                <h2 class="font-h2 text-h2 text-on-surface">Trayectoria Académica</h2>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
-                <div class="glass-card p-lg rounded-xl hover:border-primary-container transition-all">
-                    <div class="flex justify-between items-start mb-md">
-                        <div class="p-xs bg-primary-container/20 rounded-lg">
-                            <span class="material-symbols-outlined text-primary-container" data-icon="domain">domain</span>
-                        </div>
-                        <div class="flex items-center gap-xs text-on-surface-variant font-label-md">
-                            <span class="material-symbols-outlined text-[18px]" data-icon="calendar_today">calendar_today</span>
-                            2024 - 2026
-                        </div>
-                    </div>
-                    <h3 class="font-h3 text-h3 text-on-surface mb-xs">Grado Superior de Desarrollo de Aplicaciones Web</h3>
-                    <p class="text-secondary font-medium mb-md">I.E.S Suarez de Figueroa</p>
-                    <p class="text-on-surface-variant">Técnico Superior en Desarrollo de Aplicaciones Web, con conocimientos en desarrollo web frontend y backend, bases de datos SQL y tecnologías como HTML, CSS, JavaScript y PHP. Además, conocimientos complementarios en entorno mainframe con JCL, DB2 y COBOL.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="panel reveal" id="experiencia">
+  <h2>EXPERIENCIA LABORAL</h2>
+  <div class="cols"><div class="card">
+    <h3>Desarrollador Mainframe Junior</h3>
+    <div class="meta">NTTDATA</div>
+    <div class="dim">Marzo 2026 - Actualidad</div>
+    <div class="tags"><span class="tag">COBOL</span><span class="tag">JCL</span><span class="tag">DB2</span><span class="tag">CICS</span><span class="tag">GitHub</span><span class="tag">VSCode</span></div>
+  </div></div>
+</section>
 
-    <!-- Experience Section -->
-    <section class="py-xl" id="experiencia">
-        <div class="max-w-container-max mx-auto px-gutter">
-            <div class="flex items-center gap-sm mb-lg">
-                <div class="w-12 h-1 text-primary-container bg-primary-container"></div>
-                <h2 class="font-h2 text-h2 text-on-surface">Experiencia Laboral</h2>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
-                <div class="glass-card p-lg rounded-xl hover:border-primary-container transition-all">
-                    <h3 class="font-h3 text-h3 text-on-surface mb-xs">Desarrollador Mainframe Junior</h3>
-                    <div class="flex items-center gap-xs text-secondary font-medium mb-1">
-                        <span class="material-symbols-outlined text-[18px]" data-icon="corporate_fare">corporate_fare</span>
-                        NTTDATA
-                    </div>
-                    <div class="flex items-center gap-xs text-on-surface-variant font-label-md mb-md">
-                        <span class="material-symbols-outlined text-[18px]" data-icon="calendar_today">calendar_today</span>
-                        2026 - Practicas
-                    </div>
-                    <div class="flex flex-wrap gap-xs">
-                        <span class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md">COBOL</span>
-                        <span class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md">JCL</span>
-                        <span class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md">DB2</span>
-                        <span class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md">CICS</span>
-                        <span class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md">GitHub</span>
-                        <span class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md">VSCode</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="panel reveal" id="certificados">
+  <h2>CERTIFICADOS ACREDITADOS</h2>
+  <div class="bar">
+    <span class="field">FILTRO ===&gt;</span>
+    <input id="filter" placeholder="java, php, git, cobol..." autocomplete="off"/>
+    <span class="dim" id="count"></span>
+  </div>
+  <div class="grid" id="certs"></div>
+</section>
 
-    <!-- Certificates Section -->
-    <section class="max-w-container-max mx-auto px-gutter py-xl" id="certificados">
-        <div class="text-center mb-xl">
-            <h2 class="font-h2 text-h2 text-on-surface">Certificados Acreditados</h2>
-            <p class="text-on-surface-variant mt-sm"></p>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-md">
-            <div class="glass-card p-md rounded-lg group hover:translate-y-[-8px] hover:border-secondary-container transition-all duration-300">
-                <div class="mb-md flex items-center gap-sm">
-                    <span class="material-symbols-outlined text-primary-container text-4xl" data-icon="workspace_premium">workspace_premium</span>
-                    <h4 class="font-h3 text-[1.1rem] leading-tight text-on-surface">Introduccion a IBM z/OS</h4>
-                </div>
-                <p class="text-on-surface-variant text-sm mb-lg">Base sólida sobre el entorno de mainframe, cubriendo la interacción entre hardware y el sistema operativo en servidores IBM Z.</p>
-                <a class="inline-flex items-center gap-sm text-secondary font-label-md group-hover:underline" href="certificados/certificados cobol/IBMDesign.pdf">
-                    <span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
-                    Ver certificado
-                </a>
-            </div>
-            <div class="glass-card p-md rounded-lg group hover:translate-y-[-8px] hover:border-secondary-container transition-all duration-300">
-    <div class="mb-md flex items-center gap-sm">
-        <span class="material-symbols-outlined text-primary-container text-4xl">workspace_premium</span>
-        <h4 class="font-h3 text-[1.1rem] leading-tight text-on-surface">IBM Z Xplore - Concepts</h4>
-    </div>
-    <p class="text-on-surface-variant text-sm mb-lg">Introducción a principios de diseño y experiencia de usuario en entornos IBM.</p>
-    <a class="inline-flex items-center gap-sm text-secondary font-label-md group-hover:underline" href="certificados/certificados cobol/IBMDesignConcepts.pdf">
-        <span class="material-symbols-outlined text-[18px]">visibility</span>
-        Ver certificado
-    </a>
-</div>
+<section class="panel reveal" id="proyectos">
+  <h2>PROYECTOS DESTACADOS</h2>
+  <div class="cols"><div class="card proj">
+    <div class="car" id="car"><img id="carImg" alt="Project Image" src="img/pagPrincipal.png"/><button class="nav prev" id="prev" aria-label="Imagen anterior">◄</button><button class="nav next" id="next" aria-label="Imagen siguiente">►</button><span class="cnt" id="cnt"></span><div class="dots" id="dots"></div></div>
+    <h3 style="margin-top:12px">Full MX – Plataforma de comercio electrónico</h3>
+    <p>Desarrollo de una página web de comercio electrónico orientada al sector del motocross, con el objetivo de ofrecer una plataforma para la consulta y compra de productos relacionados con este ámbito.<br>
+      El proyecto está desarrollado utilizando PHP, SQL, HTML, CSS y JavaScript, incorporando funcionalidades de gestión de información y conexión con bases de datos.</p>
+    <div class="tags"><span class="tag">PHP</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+    <div style="margin-top:14px"><a class="btn" href="https://github.com/suarezfigueroa/2025-2026_MarioGuerrero/tree/main/FullMX">Ver Proyecto</a></div>
+  </div></div>
+</section>
 
-<div class="glass-card p-md rounded-lg group hover:translate-y-[-8px] hover:border-secondary-container transition-all duration-300">
-    <div class="mb-md flex items-center gap-sm">
-        <span class="material-symbols-outlined text-primary-container text-4xl">workspace_premium</span>
-        <h4 class="font-h3 text-[1.1rem] leading-tight text-on-surface">Curso COBOL</h4>
-    </div>
-    <p class="text-on-surface-variant text-sm mb-lg">Fundamentos de programación COBOL orientados a sistemas empresariales y mainframes.</p>
-    <a class="inline-flex items-center gap-sm text-secondary font-label-md group-hover:underline" href="certificados/certificados cobol/curso-cobol-25h.pdf">
-        <span class="material-symbols-outlined text-[18px]">visibility</span>
-        Ver certificado
-    </a>
-</div>
+<section class="panel reveal" id="idiomas">
+  <h2>IDIOMAS</h2>
+  <div class="lang">
+    <div class="card"><h3>Castellano</h3><div class="meta">Nativo</div></div>
+    <div class="card"><h3>Inglés</h3><div class="meta">B1 - Medio</div></div>
+  </div>
+</section>
 
-<div class="glass-card p-md rounded-lg group hover:translate-y-[-8px] hover:border-secondary-container transition-all duration-300">
-    <div class="mb-md flex items-center gap-sm">
-        <span class="material-symbols-outlined text-primary-container text-4xl">workspace_premium</span>
-        <h4 class="font-h3 text-[1.1rem] leading-tight text-on-surface">IBM Design</h4>
-    </div>
-    <p class="text-on-surface-variant text-sm mb-lg">Principios de diseño corporativo y experiencia digital aplicados al ecosistema IBM.</p>
-    <a class="inline-flex items-center gap-sm text-secondary font-label-md group-hover:underline" href="certificados/certificados cobol/IBMDesign.pdf">
-        <span class="material-symbols-outlined text-[18px]">visibility</span>
-        Ver certificado
-    </a>
-</div>
+<section class="panel reveal" id="contacto">
+  <h2>CONTACTO</h2>
+  <h1 class="glow" style="font-size:clamp(28px,5vw,46px)">¡Trabajemos juntos!</h1>
+  <p class="bio" style="margin:10px 0 18px">¿Buscas a alguien que entienda el pasado para construir el futuro? Estoy disponible para nuevos proyectos y desafíos técnicos.</p>
+  <a class="btn" href="mailto:g.smario0209@gmail.com">Email</a>
+  <a class="btn" href="tel:+34628783172">Llamar</a>
+  <a class="btn big" download="Currículum — Mario Guerrero Salinero.pdf" href="Currículum — Mario Guerrero Salinero.pdf">Descargar Curriculum</a>
+</section>
 
-<div class="glass-card p-md rounded-lg group hover:translate-y-[-8px] hover:border-secondary-container transition-all duration-300">
-    <div class="mb-md flex items-center gap-sm">
-        <span class="material-symbols-outlined text-primary-container text-4xl">workspace_premium</span>
-        <h4 class="font-h3 text-[1.1rem] leading-tight text-on-surface">Enterprise COBOL</h4>
-    </div>
-    <p class="text-on-surface-variant text-sm mb-lg">Desarrollo COBOL empresarial aplicado a sistemas IBM de alto rendimiento.</p>
-    <a class="inline-flex items-center gap-sm text-secondary font-label-md group-hover:underline" href="certificados/certificados cobol/EnterpriseCOBOL.pdf">
-        <span class="material-symbols-outlined text-[18px]">visibility</span>
-        Ver certificado
-    </a>
-</div>
-<div class="glass-card p-md rounded-lg group hover:translate-y-\[-8px\] hover:border-secondary-container transition-all duration-300">
-    <div class="mb-md flex items-center gap-sm">
-        <span class="material-symbols-outlined text-primary-container text-4xl">workspace_premium</span>
-        <h4 class="font-h3 text-[1.1rem] leading-tight text-on-surface">Curso Git & GitHub</h4>
-    </div>
-    <p class="text-on-surface-variant text-sm mb-lg">Formación en control de versiones y colaboración profesional mediante Git y GitHub.</p>
-    <a class="inline-flex items-center gap-sm text-secondary font-label-md group-hover:underline" href="certificados/curso_git_github.pdf">
-        <span class="material-symbols-outlined text-[18px]">visibility</span>
-        Ver certificado
-    </a>
-</div>
-
-<div class="glass-card p-md rounded-lg group hover:translate-y-\[-8px\] hover:border-secondary-container transition-all duration-300">
-    <div class="mb-md flex items-center gap-sm">
-        <span class="material-symbols-outlined text-primary-container text-4xl">workspace_premium</span>
-        <h4 class="font-h3 text-[1.1rem] leading-tight text-on-surface">Sistema de Control de Versiones</h4>
-    </div>
-    <p class="text-on-surface-variant text-sm mb-lg">Capacitación en herramientas de versionado para gestión eficiente de proyectos software.</p>
-    <a class="inline-flex items-center gap-sm text-secondary font-label-md group-hover:underline" href="certificados/git_githun_sistema_de_control_de_versiones.pdf">
-        <span class="material-symbols-outlined text-[18px]">visibility</span>
-        Ver certificado
-    </a>
-</div>
-
-<div class="glass-card p-md rounded-lg group hover:translate-y-\[-8px\] hover:border-secondary-container transition-all duration-300">
-    <div class="mb-md flex items-center gap-sm">
-        <span class="material-symbols-outlined text-primary-container text-4xl">workspace_premium</span>
-        <h4 class="font-h3 text-[1.1rem] leading-tight text-on-surface">PHP Avanzado</h4>
-    </div>
-    <p class="text-on-surface-variant text-sm mb-lg">Especialización en desarrollo backend con PHP y ampliación de conceptos avanzados.</p>
-    <a class="inline-flex items-center gap-sm text-secondary font-label-md group-hover:underline" href="certificados/certificado_php__ampliando_conceptos.pdf">
-        <span class="material-symbols-outlined text-[18px]">visibility</span>
-        Ver certificado
-    </a>
-</div>
-
-<div class="glass-card p-md rounded-lg group hover:translate-y-\[-8px\] hover:border-secondary-container transition-all duration-300">
-    <div class="mb-md flex items-center gap-sm">
-        <span class="material-symbols-outlined text-primary-container text-4xl">workspace_premium</span>
-        <h4 class="font-h3 text-[1.1rem] leading-tight text-on-surface">IntelliJ IDEA Productivity</h4>
-    </div>
-    <p class="text-on-surface-variant text-sm mb-lg">Optimización del flujo de desarrollo Java utilizando IntelliJ IDEA profesionalmente.</p>
-    <a class="inline-flex items-center gap-sm text-secondary font-label-md group-hover:underline" href="certificados/intellij_idea_productivity_java.pdf">
-        <span class="material-symbols-outlined text-[18px]">visibility</span>
-        Ver certificado
-    </a>
-</div>
-
-<div class="glass-card p-md rounded-lg group hover:translate-y-\[-8px\] hover:border-secondary-container transition-all duration-300">
-    <div class="mb-md flex items-center gap-sm">
-        <span class="material-symbols-outlined text-primary-container text-4xl">workspace_premium</span>
-        <h4 class="font-h3 text-[1.1rem] leading-tight text-on-surface">Ingeniería de Software</h4>
-    </div>
-    <p class="text-on-surface-variant text-sm mb-lg">Fundamentos de análisis, diseño y desarrollo de soluciones software profesionales.</p>
-    <a class="inline-flex items-center gap-sm text-secondary font-label-md group-hover:underline" href="certificados/introduccion_a_la_ingenieria_de_software.pdf">
-        <span class="material-symbols-outlined text-[18px]">visibility</span>
-        Ver certificado
-    </a>
-</div>
-
-<div class="glass-card p-md rounded-lg group hover:translate-y-\[-8px\] hover:border-secondary-container transition-all duration-300">
-    <div class="mb-md flex items-center gap-sm">
-        <span class="material-symbols-outlined text-primary-container text-4xl">workspace_premium</span>
-        <h4 class="font-h3 text-[1.1rem] leading-tight text-on-surface">Angular Desde Cero</h4>
-    </div>
-    <p class="text-on-surface-variant text-sm mb-lg">Desarrollo de aplicaciones frontend modernas utilizando Angular y TypeScript.</p>
-    <a class="inline-flex items-center gap-sm text-secondary font-label-md group-hover:underline" href="certificados/Angular_desde0.pdf">
-        <span class="material-symbols-outlined text-[18px]">visibility</span>
-        Ver certificado
-    </a>
-</div>
-
-<div class="glass-card p-md rounded-lg group hover:translate-y-\[-8px\] hover:border-secondary-container transition-all duration-300">
-    <div class="mb-md flex items-center gap-sm">
-        <span class="material-symbols-outlined text-primary-container text-4xl">workspace_premium</span>
-        <h4 class="font-h3 text-[1.1rem] leading-tight text-on-surface">Masterclass Excel</h4>
-    </div>
-    <p class="text-on-surface-variant text-sm mb-lg">Uso avanzado de hojas de cálculo y análisis de datos con Microsoft Excel.</p>
-    <a class="inline-flex items-center gap-sm text-secondary font-label-md group-hover:underline" href="certificados/masterclass_excell.pdf">
-        <span class="material-symbols-outlined text-[18px]">visibility</span>
-        Ver certificado
-    </a>
-</div>
-
-<div class="glass-card p-md rounded-lg group hover:translate-y-\[-8px\] hover:border-secondary-container transition-all duration-300">
-    <div class="mb-md flex items-center gap-sm">
-        <span class="material-symbols-outlined text-primary-container text-4xl">workspace_premium</span>
-        <h4 class="font-h3 text-[1.1rem] leading-tight text-on-surface">Java Avanzado</h4>
-    </div>
-    <p class="text-on-surface-variant text-sm mb-lg">Desarrollo avanzado de aplicaciones Java aplicando buenas prácticas y programación robusta.</p>
-    <a class="inline-flex items-center gap-sm text-secondary font-label-md group-hover:underline" href="certificados/java_avanzado.pdf">
-        <span class="material-symbols-outlined text-[18px]">visibility</span>
-        Ver certificado
-    </a>
-</div>
-
-<div class="glass-card p-md rounded-lg group hover:translate-y-[-8px] hover:border-secondary-container transition-all duration-300">
-    <div class="mb-md flex items-center gap-sm">
-        <span class="material-symbols-outlined text-primary-container text-4xl">workspace_premium</span>
-        <h4 class="font-h3 text-[1.1rem] leading-tight text-on-surface">Subversion (SVN)</h4>
-    </div>
-    <p class="text-on-surface-variant text-sm mb-lg">Gestión de versiones y mantenimiento de proyectos mediante Apache Subversion.</p>
-    <a class="inline-flex items-center gap-sm text-secondary font-label-md group-hover:underline" href="certificados/control_de_versiones_con_subversion.pdf">
-        <span class="material-symbols-outlined text-[18px]">visibility</span>
-        Ver certificado
-    </a>
-</div>
-
-<div class="glass-card p-md rounded-lg group hover:translate-y-[-8px] hover:border-secondary-container transition-all duration-300">
-    <div class="mb-md flex items-center gap-sm">
-        <span class="material-symbols-outlined text-primary-container text-4xl">workspace_premium</span>
-        <h4 class="font-h3 text-[1.1rem] leading-tight text-on-surface">Fundamentos de PHP</h4>
-    </div>
-    <p class="text-on-surface-variant text-sm mb-lg">Introducción al desarrollo backend utilizando PHP y estructuras dinámicas.</p>
-    <a class="inline-flex items-center gap-sm text-secondary font-label-md group-hover:underline" href="certificados/certificado_php__fundamentos.pdf">
-        <span class="material-symbols-outlined text-[18px]">visibility</span>
-        Ver certificado
-    </a>
-</div>
-
-<div class="glass-card p-md rounded-lg group hover:translate-y-[-8px] hover:border-secondary-container transition-all duration-300">
-    <div class="mb-md flex items-center gap-sm">
-        <span class="material-symbols-outlined text-primary-container text-4xl">workspace_premium</span>
-        <h4 class="font-h3 text-[1.1rem] leading-tight text-on-surface">PHP y MySQL</h4>
-    </div>
-    <p class="text-on-surface-variant text-sm mb-lg">Creación de sitios dinámicos conectados a bases de datos MySQL utilizando PHP.</p>
-    <a class="inline-flex items-center gap-sm text-secondary font-label-md group-hover:underline" href="certificados/certificado_curso_de_php_y_mysql__creando_sitios_dina╠ümicos.pdf">
-        <span class="material-symbols-outlined text-[18px]">visibility</span>
-        Ver certificado
-    </a>
-</div>
-
-<div class="glass-card p-md rounded-lg group hover:translate-y-[-8px] hover:border-secondary-container transition-all duration-300">
-    <div class="mb-md flex items-center gap-sm">
-        <span class="material-symbols-outlined text-primary-container text-4xl">workspace_premium</span>
-        <h4 class="font-h3 text-[1.1rem] leading-tight text-on-surface">OpenWebinars Onboarding</h4>
-    </div>
-    <p class="text-on-surface-variant text-sm mb-lg">Programa de iniciación y adaptación a entornos formativos tecnológicos profesionales.</p>
-    <a class="inline-flex items-center gap-sm text-secondary font-label-md group-hover:underline" href="certificados/certificado_onboarding_de_becas_openwebinars.pdf">
-        <span class="material-symbols-outlined text-[18px]">visibility</span>
-        Ver certificado
-    </a>
-</div>
-
-<div class="glass-card p-md rounded-lg group hover:translate-y-[-8px] hover:border-secondary-container transition-all duration-300">
-    <div class="mb-md flex items-center gap-sm">
-        <span class="material-symbols-outlined text-primary-container text-4xl">workspace_premium</span>
-        <h4 class="font-h3 text-[1.1rem] leading-tight text-on-surface">Lambdas y Streams en Java</h4>
-    </div>
-    <p class="text-on-surface-variant text-sm mb-lg">Aplicación de programación funcional en Java utilizando expresiones lambda y Streams.</p>
-    <a class="inline-flex items-center gap-sm text-secondary font-label-md group-hover:underline" href="certificados/lambdas_y_streams_en_java.pdf">
-        <span class="material-symbols-outlined text-[18px]">visibility</span>
-        Ver certificado
-    </a>
-</div>
-
-<div class="glass-card p-md rounded-lg group hover:translate-y-[-8px] hover:border-secondary-container transition-all duration-300">
-    <div class="mb-md flex items-center gap-sm">
-        <span class="material-symbols-outlined text-primary-container text-4xl">workspace_premium</span>
-        <h4 class="font-h3 text-[1.1rem] leading-tight text-on-surface">Fundamentos de JavaScript</h4>
-    </div>
-    <p class="text-on-surface-variant text-sm mb-lg">Introducción a la lógica y desarrollo frontend utilizando JavaScript moderno.</p>
-    <a class="inline-flex items-center gap-sm text-secondary font-label-md group-hover:underline" href="certificados/certificado_fundamentos_de_javascript.pdf">
-        <span class="material-symbols-outlined text-[18px]">visibility</span>
-        Ver certificado
-    </a>
-</div>
-
-<div class="glass-card p-md rounded-lg group hover:translate-y-[-8px] hover:border-secondary-container transition-all duration-300">
-    <div class="mb-md flex items-center gap-sm">
-        <span class="material-symbols-outlined text-primary-container text-4xl">workspace_premium</span>
-        <h4 class="font-h3 text-[1.1rem] leading-tight text-on-surface">JUnit y Mockito</h4>
-    </div>
-    <p class="text-on-surface-variant text-sm mb-lg">Testing y pruebas unitarias en aplicaciones Java utilizando JUnit y Mockito.</p>
-    <a class="inline-flex items-center gap-sm text-secondary font-label-md group-hover:underline" href="certificados/Junit_Mockito.pdf">
-        <span class="material-symbols-outlined text-[18px]">visibility</span>
-        Ver certificado
-    </a>
-</div>
-
-<div class="glass-card p-md rounded-lg group hover:translate-y-[-8px] hover:border-secondary-container transition-all duration-300">
-    <div class="mb-md flex items-center gap-sm">
-        <span class="material-symbols-outlined text-primary-container text-4xl">workspace_premium</span>
-        <h4 class="font-h3 text-[1.1rem] leading-tight text-on-surface">Java Funcional</h4>
-    </div>
-    <p class="text-on-surface-variant text-sm mb-lg">Desarrollo funcional en Java utilizando Streams y programación declarativa.</p>
-    <a class="inline-flex items-center gap-sm text-secondary font-label-md group-hover:underline" href="certificados/java_funcional_lambdas_streams.pdf">
-        <span class="material-symbols-outlined text-[18px]">visibility</span>
-        Ver certificado
-    </a>
-</div>
-
-<div class="glass-card p-md rounded-lg group hover:translate-y-[-8px] hover:border-secondary-container transition-all duration-300">
-    <div class="mb-md flex items-center gap-sm">
-        <span class="material-symbols-outlined text-primary-container text-4xl">workspace_premium</span>
-        <h4 class="font-h3 text-[1.1rem] leading-tight text-on-surface">Java Básico</h4>
-    </div>
-    <p class="text-on-surface-variant text-sm mb-lg">Fundamentos del lenguaje Java y desarrollo de aplicaciones orientadas a objetos.</p>
-    <a class="inline-flex items-center gap-sm text-secondary font-label-md group-hover:underline" href="certificados/curso_java_basico.pdf">
-        <span class="material-symbols-outlined text-[18px]">visibility</span>
-        Ver certificado
-    </a>
-</div>
-
-<div class="glass-card p-md rounded-lg group hover:translate-y-[-8px] hover:border-secondary-container transition-all duration-300">
-    <div class="mb-md flex items-center gap-sm">
-        <span class="material-symbols-outlined text-primary-container text-4xl">workspace_premium</span>
-        <h4 class="font-h3 text-[1.1rem] leading-tight text-on-surface">Apache Maven</h4>
-    </div>
-    <p class="text-on-surface-variant text-sm mb-lg">Gestión y automatización de proyectos Java utilizando Apache Maven.</p>
-    <a class="inline-flex items-center gap-sm text-secondary font-label-md group-hover:underline" href="certificados/apache_maven.pdf">
-        <span class="material-symbols-outlined text-[18px]">visibility</span>
-        Ver certificado
-    </a>
-</div>
-
-<div class="glass-card p-md rounded-lg group hover:translate-y-[-8px] hover:border-secondary-container transition-all duration-300">
-    <div class="mb-md flex items-center gap-sm">
-        <span class="material-symbols-outlined text-primary-container text-4xl">workspace_premium</span>
-        <h4 class="font-h3 text-[1.1rem] leading-tight text-on-surface">SQL y Bases de Datos</h4>
-    </div>
-    <p class="text-on-surface-variant text-sm mb-lg">Diseño y gestión de bases de datos relacionales utilizando SQL.</p>
-    <a class="inline-flex items-center gap-sm text-secondary font-label-md group-hover:underline" href="certificados/sql_bases_de_datos_desde0.pdf">
-        <span class="material-symbols-outlined text-[18px]">visibility</span>
-        Ver certificado
-    </a>
-</div>
-
-<div class="glass-card p-md rounded-lg group hover:translate-y-[-8px] hover:border-secondary-container transition-all duration-300">
-    <div class="mb-md flex items-center gap-sm">
-        <span class="material-symbols-outlined text-primary-container text-4xl">workspace_premium</span>
-        <h4 class="font-h3 text-[1.1rem] leading-tight text-on-surface">MongoDB Desde Cero</h4>
-    </div>
-    <p class="text-on-surface-variant text-sm mb-lg">Introducción a bases de datos NoSQL utilizando MongoDB.</p>
-    <a class="inline-flex items-center gap-sm text-secondary font-label-md group-hover:underline" href="certificados/mongodb_desde0.pdf">
-        <span class="material-symbols-outlined text-[18px]">visibility</span>
-        Ver certificado
-    </a>
-</div>
-
-<div class="glass-card p-md rounded-lg group hover:translate-y-[-8px] hover:border-secondary-container transition-all duration-300">
-    <div class="mb-md flex items-center gap-sm">
-        <span class="material-symbols-outlined text-primary-container text-4xl">workspace_premium</span>
-        <h4 class="font-h3 text-[1.1rem] leading-tight text-on-surface">POO con Java</h4>
-    </div>
-    <p class="text-on-surface-variant text-sm mb-lg">Aplicación de programación orientada a objetos utilizando Java.</p>
-    <a class="inline-flex items-center gap-sm text-secondary font-label-md group-hover:underline" href="certificados/programacion orientada a objetos con java.pdf">
-        <span class="material-symbols-outlined text-[18px]">visibility</span>
-        Ver certificado
-    </a>
-</div>
-            
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section class="bg-surface-container-high py-xl" id="proyectos">
-        <div class="max-w-container-max mx-auto px-gutter">
-            <div class="flex flex-col md:flex-row justify-between items-end mb-lg gap-md">
-                <div>
-                    <h2 class="font-h2 text-h2 text-on-surface">Proyectos Destacados</h2>
-                    <p class="text-on-surface-variant mt-sm"></p>
-                </div>
-                <div class="flex gap-xs">
-                    <button class="p-xs rounded-full border border-outline-variant hover:bg-surface-variant transition-colors">
-                        <span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
-                    </button>
-                    <button class="p-xs rounded-full border border-outline-variant hover:bg-surface-variant transition-colors">
-                        <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
-                    </button>
-                </div>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
-                <div class="glass-card rounded-xl overflow-hidden group">
-                    <div class="relative h-64 overflow-hidden">
-                        <img alt="Project Image" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6_cbWPL3jX4F_vor48Qjb57HtMK6sEaUPbxWaIq1nc_lyHMvxUxnIutG7-RiLaJS82MgmI3pyEMYFCvu1MfxVoK3yMBUyJovIfTlOvXAAdX8jjlMMvBy4H8uJ1P6vLa03DCFv25uZ2efPjYmPq9ga8XENrU_uMYPoFl7e0HRKFRHZKXaX7JWqPn4V6T9l61ztmFtkfWNGMqpJSjQe8qmkIpOEz8pi9Cva6ZLBuFdx6C3VVnbGGOlFp8V2k589T9JyH67S7ollbw"/>
-                        <div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-60"></div>
-                    </div>
-                    <div class="p-lg">
-                        <h3 class="font-h3 text-h3 text-on-surface mb-sm">Modern Mainframe Connect</h3>
-                        <p class="text-on-surface-variant mb-md">Middleware de alto rendimiento que permite la comunicación bidireccional entre sistemas legados COBOL y aplicaciones frontend modernas mediante APIs RESTful seguras.</p>
-                        <div class="flex flex-wrap gap-xs">
-                            <span class="px-sm py-1 bg-surface-variant rounded-full text-xs font-label-md">Node.js</span>
-                            <span class="px-sm py-1 bg-surface-variant rounded-full text-xs font-label-md">gRPC</span>
-                            <span class="px-sm py-1 bg-surface-variant rounded-full text-xs font-label-md">IBM CICS</span>
-                            <span class="px-sm py-1 bg-surface-variant rounded-full text-xs font-label-md">Redis</span>
-                        </div>
-                        <div class="mt-md flex justify-end"><a class="flex items-center gap-xs text-primary hover:underline font-label-md" href="#"><span class="material-symbols-outlined text-[18px]">open_in_new</span> Ver Proyecto</a></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Languages Section -->
-    <section class="max-w-container-max mx-auto px-gutter py-xl">
-        <div class="flex flex-col items-center">
-            <h2 class="font-h2 text-h2 text-on-surface mb-lg">Idiomas</h2>
-            <div class="flex flex-wrap justify-center gap-md">
-                <div class="glass-card flex items-center gap-md p-md rounded-xl min-w-[240px] hover-glow transition-all cursor-default group">
-                    <div class="w-12 h-12 rounded-lg bg-secondary-container/20 flex items-center justify-center">
-                        <span class="material-symbols-outlined text-secondary" data-icon="translate">translate</span>
-                    </div>
-                    <div>
-                        <p class="text-on-surface font-bold">Castellano</p>
-                        <p class="text-on-surface-variant text-sm">Nativo</p>
-                    </div>
-                </div>
-                <div class="glass-card flex items-center gap-md p-md rounded-xl min-w-[240px] hover-glow transition-all cursor-default group">
-                    <div class="w-12 h-12 rounded-lg bg-primary-container/20 flex items-center justify-center">
-                        <span class="material-symbols-outlined text-primary" data-icon="language">language</span>
-                    </div>
-                    <div>
-                        <p class="text-on-surface font-bold">Inglés</p>
-                        <p class="text-on-surface-variant text-sm">B1 - Medio</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="max-w-container-max mx-auto px-gutter py-xl" id="contacto">
-        <div class="bg-secondary-container p-lg md:p-xl rounded-2xl text-white relative overflow-hidden shadow-2xl">
-            <div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
-            <div class="absolute bottom-0 left-0 -ml-16 -mb-16 w-48 h-48 bg-primary/20 rounded-full blur-2xl"></div>
-            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-lg items-center">
-                <div>
-                    <h2 class="font-h1 text-h1 mb-md">¡Trabajemos juntos!</h2>
-                    <p class="font-body-lg text-body-lg text-blue-100 max-w-md">¿Buscas a alguien que entienda el pasado para construir el futuro? Estoy disponible para nuevos proyectos y desafíos técnicos.</p>
-                </div>
-                <div class="space-y-md">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
-                        <a class="flex items-center gap-md p-md bg-white/10 backdrop-blur rounded-xl hover:bg-white/20 transition-all" href="mailto:g.smario0209@gmail.com">
-                            <span class="material-symbols-outlined" data-icon="alternate_email">alternate_email</span>
-                            <span class="font-label-md">Email</span>
-                        </a>
-                        <a class="flex items-center gap-md p-md bg-white/10 backdrop-blur rounded-xl hover:bg-white/20 transition-all" href="tel:+34628783172">
-                            <span class="material-symbols-outlined" data-icon="phone">phone</span>
-                            <span class="font-label-md">Llamar</span>
-                        </a>
-                    </div>
-                    <a class="w-full flex items-center justify-center gap-md p-md bg-white text-secondary-container rounded-xl font-bold font-label-md hover:shadow-lg hover:scale-[1.01] transition-all" download="" href="CV/curriculum_adrian_castro.pdf"><span class="material-symbols-outlined" data-icon="download">download</span> Descargar Curriculum</a>
-                </div>
-            </div>
-        </div>
-    </section>
 </main>
 
-<footer class="w-full py-xl mt-xl border-t border-outline-variant/20 bg-surface-container-lowest">
-    <div class="flex flex-col md:flex-row justify-between items-center px-gutter max-w-container-max mx-auto gap-md">
-        <p class="font-body-md text-body-md text-on-surface-variant">© 2026 Mario Guerrero Salinero.</p>
-        <div class="flex gap-md">
-            <a class="text-on-surface-variant hover:text-secondary-container transition-colors font-label-md" href="#">GitHub</a>
-            <a class="text-on-surface-variant hover:text-secondary-container transition-colors font-label-md" href="#">LinkedIn</a>
-        </div>
-    </div>
+<footer>
+  <p>© 2026 Mario Guerrero Salinero.</p>
+  <p><a href="https://github.com/MarioGuerreroDev/Mario-Guerrero-Salinero">GitHub</a><a href="https://www.linkedin.com/in/mario-guerrero-salinero-54b950393/">LinkedIn</a></p>
 </footer>
 
+<div id="cmd"><div class="wrap">
+  <div id="msg"></div>
+  <div class="row"><span class="field">COMMAND ===&gt;</span><input id="in" autocomplete="off" spellcheck="false" placeholder="escribe 'help' y pulsa Enter"/></div>
+  <div class="pf"><b>PF1</b>=Help <b>PF3</b>=Perfil <b>PF4</b>=Certs <b>PF5</b>=Proyectos <b>PF9</b>=Contacto <b>ESC</b>=Limpiar</div>
+</div></div>
+
 <script>
-    // Seleccionamos el botón y el menú
-    const btn = document.getElementById('hamburger-btn');
-    const menu = document.getElementById('mobile-menu');
+// ---------- DATOS ----------
+const SKILLS=["Java","PHP","JavaScript","COBOL","JCL","CICS","DB2","React","NodeJS","GitHub","HTML5","CSS3","MySQL","MongoDB","VSCode","Intellij","Mainframe"];
+const CERTS=[
+["Introduccion a IBM z/OS","Base sólida sobre el entorno de mainframe, cubriendo la interacción entre hardware y el sistema operativo en servidores IBM Z.","certificados/certificados cobol/IBMDesign.pdf"],
+["IBM Z Xplore - Concepts","Introducción a principios de diseño y experiencia de usuario en entornos IBM.","certificados/certificados cobol/IBMDesignConcepts.pdf"],
+["Curso COBOL","Fundamentos de programación COBOL orientados a sistemas empresariales y mainframes.","certificados/certificados cobol/curso-cobol-25h.pdf"],
+["IBM Design","Principios de diseño corporativo y experiencia digital aplicados al ecosistema IBM.","certificados/certificados cobol/IBMDesign.pdf"],
+["Enterprise COBOL","Desarrollo COBOL empresarial aplicado a sistemas IBM de alto rendimiento.","certificados/certificados cobol/EnterpriseCOBOL.pdf"],
+["Curso Git & GitHub","Formación en control de versiones y colaboración profesional mediante Git y GitHub.","certificados/curso_git_github.pdf"],
+["Sistema de Control de Versiones","Capacitación en herramientas de versionado para gestión eficiente de proyectos software.","certificados/git_githun_sistema_de_control_de_versiones.pdf"],
+["PHP Avanzado","Especialización en desarrollo backend con PHP y ampliación de conceptos avanzados.","certificados/certificado_php__ampliando_conceptos.pdf"],
+["IntelliJ IDEA Productivity","Optimización del flujo de desarrollo Java utilizando IntelliJ IDEA profesionalmente.","certificados/intellij_idea_productivity_java.pdf"],
+["Ingeniería de Software","Fundamentos de análisis, diseño y desarrollo de soluciones software profesionales.","certificados/introduccion_a_la_ingenieria_de_software.pdf"],
+["Angular Desde Cero","Desarrollo de aplicaciones frontend modernas utilizando Angular y TypeScript.","certificados/Angular_desde0.pdf"],
+["Masterclass Excel","Uso avanzado de hojas de cálculo y análisis de datos con Microsoft Excel.","certificados/masterclass_excell.pdf"],
+["Java Avanzado","Desarrollo avanzado de aplicaciones Java aplicando buenas prácticas y programación robusta.","certificados/java_avanzado.pdf"],
+["Subversion (SVN)","Gestión de versiones y mantenimiento de proyectos mediante Apache Subversion.","certificados/control_de_versiones_con_subversion.pdf"],
+["Fundamentos de PHP","Introducción al desarrollo backend utilizando PHP y estructuras dinámicas.","certificados/certificado_php__fundamentos.pdf"],
+["PHP y MySQL","Creación de sitios dinámicos conectados a bases de datos MySQL utilizando PHP.","certificados/certificado_curso_de_php_y_mysql__creando_sitios_dina╠ümicos.pdf"],
+["OpenWebinars Onboarding","Programa de iniciación y adaptación a entornos formativos tecnológicos profesionales.","certificados/certificado_onboarding_de_becas_openwebinars.pdf"],
+["Lambdas y Streams en Java","Aplicación de programación funcional en Java utilizando expresiones lambda y Streams.","certificados/lambdas_y_streams_en_java.pdf"],
+["Fundamentos de JavaScript","Introducción a la lógica y desarrollo frontend utilizando JavaScript moderno.","certificados/certificado_fundamentos_de_javascript.pdf"],
+["JUnit y Mockito","Testing y pruebas unitarias en aplicaciones Java utilizando JUnit y Mockito.","certificados/Junit_Mockito.pdf"],
+["Java Funcional","Desarrollo funcional en Java utilizando Streams y programación declarativa.","certificados/java_funcional_lambdas_streams.pdf"],
+["Java Básico","Fundamentos del lenguaje Java y desarrollo de aplicaciones orientadas a objetos.","certificados/curso_java_basico.pdf"],
+["Apache Maven","Gestión y automatización de proyectos Java utilizando Apache Maven.","certificados/apache_maven.pdf"],
+["SQL y Bases de Datos","Diseño y gestión de bases de datos relacionales utilizando SQL.","certificados/sql_bases_de_datos_desde0.pdf"],
+["MongoDB Desde Cero","Introducción a bases de datos NoSQL utilizando MongoDB.","certificados/mongodb_desde0.pdf"],
+["POO con Java","Aplicación de programación orientada a objetos utilizando Java.","certificados/programacion orientada a objetos con java.pdf"]
+];
 
-    // Función para alternar el menú
-    btn.addEventListener('click', () => {
-        menu.classList.toggle('show');
-    });
+const $=s=>document.querySelector(s);
+const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 
-    // Cerrar el menú al hacer clic en cualquier enlace (para que no se quede abierto al navegar)
-    const links = menu.querySelectorAll('a');
-    links.forEach(link => {
-        link.addEventListener('click', () => {
-            menu.classList.remove('show');
-        });
-    });
+// ---------- RENDER ----------
+$("#skills").innerHTML=SKILLS.map(s=>`<span class="tag">${s}</span>`).join("");
 
-    // Cerrar menú si el usuario hace scroll (opcional, mejora UX en móvil)
-    window.addEventListener('scroll', () => {
-        if (menu.classList.contains('show')) {
-            menu.classList.remove('show');
-        }
-    });
+function renderCerts(q=""){
+  q=q.toLowerCase().trim();
+  const list=CERTS.map((c,i)=>({c,i})).filter(({c})=>!q||(c[0]+" "+c[1]).toLowerCase().includes(q));
+  $("#certs").innerHTML=list.map(({c,i})=>`<div class="card cert">
+    <div class="dim"><span class="no">DSN</span>.CERT.${String(i+1).padStart(3,"0")}</div>
+    <h3>${esc(c[0])}</h3><p>${esc(c[1])}</p>
+    <a href="${c[2]}">Ver certificado</a></div>`).join("")||`<div class="card" style="color:var(--rd)">IKJ56500I NO SE ENCONTRARON REGISTROS</div>`;
+  $("#count").textContent=`${list.length}/${CERTS.length} REG`;
+}
+renderCerts();
+$("#filter").addEventListener("input",e=>renderCerts(e.target.value));
+
+// ---------- RELOJ ----------
+const tick=()=>{const d=new Date();$("#clock").textContent=d.toLocaleDateString("es-ES")+" "+d.toLocaleTimeString("es-ES")};
+tick();setInterval(tick,1000);
+
+// ---------- REVEAL + MENÚ ACTIVO ----------
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add("in");
+    document.querySelectorAll("#menu a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));}
+}),{threshold:.2});
+document.querySelectorAll(".reveal").forEach(s=>io.observe(s));
+
+// ---------- ARRANQUE (IPL) ----------
+const boot=$("#boot"),name=$("#name"),role=$("#role");
+const fullName=name.textContent,fullRole=role.textContent;
+function typeText(el,txt,speed,done){let i=0;el.textContent="";(function n(){el.textContent=txt.slice(0,++i);if(i<txt.length)setTimeout(n,speed);else done&&done()})()}
+function startTyping(){typeText(name,fullName,45,()=>typeText(role,fullRole,18,()=>name.classList.remove("cur")))}
+let booted=false;
+function endBoot(){if(booted)return;booted=true;boot.style.transition="opacity .5s";boot.style.opacity=0;setTimeout(()=>boot.remove(),500);startTyping();$("#in").focus({preventScroll:true})}
+const sleep=ms=>new Promise(r=>setTimeout(r,booted?0:ms));
+async function type(el,txt,ms){for(const c of txt){if(booted)return;el.textContent+=c;await sleep(ms+Math.random()*60)}}
+async function login(){
+  const d=new Date();
+  boot.innerHTML=`<pre class="lg"><span class="am glow">                      z/OS V2R5   TSO/E LOGON</span>
+
+  <span class="bl">IKJ56700A ENTER USERID -</span>
+  <span class="dim">Introduzca los parámetros de acceso (RACF):</span>
+
+     <span class="bl">Userid    ===></span> <span id="u" class="inp"></span>
+     <span class="bl">Password  ===></span> <span id="p" class="inp"></span>
+     <span class="bl">Procedure ===></span> PORTFOLIO
+     <span class="bl">Acct Nmbr ===></span> DAW-MAINFRAME
+
+  <span id="en" class="dim">[ ENTER ]</span>
+
+<span id="lg" class="glow"></span><small>Pulsa cualquier tecla o haz clic para saltar</small></pre>`;
+  const u=$("#u"),p=$("#p"),lg=$("#lg"),out=t=>{lg.textContent+=t+"\n"};
+  await sleep(700);
+  u.classList.add("cur");await type(u,"MGUERRERO",95);u.classList.remove("cur");
+  await sleep(350);
+  p.classList.add("cur");await type(p,"**********",85);p.classList.remove("cur");
+  await sleep(450);$("#en").className="hit";await sleep(350);
+  const hora=d.toLocaleTimeString("es-ES"),fecha=d.toLocaleDateString("es-ES");
+  for(const l of ["ICH70001I MGUERRERO LAST ACCESS AT "+hora+" ON "+fecha,"IKJ56455I MGUERRERO LOGON IN PROGRESS AT "+hora,"IKJ56951I NO BROADCAST MESSAGES","//PORTFOLIO JOB (MGS),'DAW+MAINFRAME',CLASS=A,MSGCLASS=X","CSV003I REQUESTED MODULES LOADED: COBOL JCL CICS DB2"]){out(l);await sleep(300)}
+  const bar=document.createElement("span");lg.appendChild(bar);
+  for(let i=0;i<=24;i++){bar.textContent="LOADING PERFIL  ["+"█".repeat(i)+"░".repeat(24-i)+"] "+Math.round(i/24*100)+"%";await sleep(55)}
+  lg.appendChild(document.createTextNode("\n"));
+  out("IEF142I PORTFOLIO STEP01 - COND CODE 0000");await sleep(300);
+  out("DFH1500 CICS IS READY. ACCESS GRANTED.");await sleep(700);
+  endBoot();
+}
+login();
+boot.addEventListener("click",endBoot);
+addEventListener("keydown",()=>{if(!booted)endBoot()},{once:true});
+
+// ---------- LÍNEA DE COMANDOS ----------
+const go=id=>document.getElementById(id).scrollIntoView();
+const msg=t=>{$("#msg").textContent=t};
+const CMDS={
+  help:()=>"COMANDOS: perfil estudios experiencia certificados proyectos idiomas contacto cv email top clear",
+  perfil:()=>(go("perfil"),"PERFIL"),estudios:()=>(go("estudios"),"ESTUDIOS"),
+  experiencia:()=>(go("experiencia"),"EXPERIENCIA"),certificados:()=>(go("certificados"),"CERTIFICADOS"),
+  proyectos:()=>(go("proyectos"),"PROYECTOS"),idiomas:()=>(go("idiomas"),"IDIOMAS"),contacto:()=>(go("contacto"),"CONTACTO"),
+  top:()=>(scrollTo(0,0),"TOP OF DATA"),
+  cv:()=>(location.href="Currículum — Mario Guerrero Salinero.pdf","DESCARGANDO CV..."),
+  email:()=>(location.href="mailto:g.smario0209@gmail.com","ABRIENDO CORREO..."),
+  clear:()=>(renderCerts(),$("#filter").value="","PANTALLA LIMPIA")
+};
+$("#in").addEventListener("keydown",e=>{
+  if(e.key==="Enter"){
+    const v=e.target.value.trim().toLowerCase();e.target.value="";if(!v)return;
+    if(v.startsWith("find ")||v.startsWith("buscar ")){const q=v.split(" ").slice(1).join(" ");$("#filter").value=q;renderCerts(q);go("certificados");return msg("FIND '"+q+"' OK")}
+    msg(CMDS[v]?CMDS[v]():"IKJ56500I COMMAND NOT FOUND - ESCRIBE help");
+  }
+  if(e.key==="Escape")msg(CMDS.clear());
+});
+const PF={F1:"help",F3:"perfil",F4:"certificados",F5:"proyectos",F9:"contacto"};
+addEventListener("keydown",e=>{if(PF[e.key]){e.preventDefault();msg(CMDS[PF[e.key]]())}});
+
+// ---------- CURSOR EN CRUZ ----------
+if(matchMedia("(pointer:fine)").matches){
+  const R=document.documentElement,v=$("#xv"),h=$("#xh"),c=$("#xd");R.classList.add("xh");
+  addEventListener("mousemove",e=>{R.classList.add("mv");
+    v.style.transform=`translateX(${e.clientX}px)`;h.style.transform=`translateY(${e.clientY}px)`;c.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
+    c.classList.toggle("on",!!e.target.closest("a,input,button,.card,#boot"))});
+  addEventListener("mousedown",()=>c.classList.add("clk"));addEventListener("mouseup",()=>c.classList.remove("clk"));
+  document.addEventListener("mouseleave",()=>R.classList.remove("mv"));
+}
+
+// ---------- CARRUSEL DE PROYECTO (hasta 5 imágenes) ----------
+// Edita aquí las rutas: la primera es la imagen que ya tenías.
+const PROJ_EXTRA=["img/cascos.png","img/carrito.png","img/iniciaSesion.png","img/registroCliente.png"];
+(async()=>{
+  const car=$("#car"),img=$("#carImg"),first=img.getAttribute("src");
+  const ok=await Promise.all(PROJ_EXTRA.map(src=>new Promise(r=>{const i=new Image();i.onload=()=>r(src);i.onerror=()=>r(null);i.src=src})));
+  const list=[first,...ok.filter(Boolean)].slice(0,5);
+  if(list.length<2)return car.classList.add("single");
+  const dots=$("#dots");dots.innerHTML=list.map(()=>"<i></i>").join("");
+  let n=0;
+  const show=i=>{n=(i+list.length)%list.length;img.style.opacity=0;
+    setTimeout(()=>{img.src=list[n];img.style.opacity=1},170);
+    $("#cnt").textContent=(n+1)+"/"+list.length;
+    [...dots.children].forEach((d,k)=>d.classList.toggle("on",k===n))};
+  $("#prev").onclick=()=>show(n-1);$("#next").onclick=()=>show(n+1);
+  [...dots.children].forEach((d,k)=>d.onclick=()=>show(k));
+  let x0=null;car.addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});
+  car.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(n+(dx<0?1:-1));x0=null});
+  show(0);
+})();
 </script>
-
 </body>
 </html>
