@@ -103,6 +103,69 @@ footer a{margin:0 12px}
 .dots i{width:12px;height:12px;border:1px solid var(--g);background:#000}
 .dots i.on{background:var(--g)}
 .car.single .nav,.car.single .cnt,.car.single .dots{display:none}
+
+/* ===== RESPONSIVE + HAMBURGUESA ===== */
+#burger{display:none;background:transparent;border:2px solid var(--g);width:42px;height:34px;padding:0;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;flex-shrink:0}
+#burger span{display:block;width:20px;height:2px;background:var(--g);transition:transform .25s,opacity .2s}
+#burger:hover{background:var(--gf)}
+#burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+#burger.open span:nth-child(2){opacity:0}
+#burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+@media(max-width:800px){
+  #burger{display:flex;margin-left:auto}
+  .brand{overflow:hidden;text-overflow:ellipsis;font-size:18px}
+  nav .wrap{gap:10px}
+
+  /* menú desplegable */
+  .menu{
+    position:fixed;top:48px;left:0;right:0;
+    flex:none;flex-direction:column;gap:0;
+    background:#000;border-bottom:2px double var(--gd);
+    max-height:0;overflow:hidden;
+    transition:max-height .35s ease;
+  }
+  .menu.open{max-height:80vh;overflow-y:auto}
+  .menu a{padding:12px 20px;border-top:1px solid var(--gf);font-size:22px}
+  .menu a::before{content:"> ";color:var(--gd)}
+  .menu a.on::before,.menu a:hover::before{color:#000}
+
+  /* layout general */
+  body{padding:56px 0 110px}
+  .wrap{padding:0 12px}
+  .panel{margin:30px 0;padding:22px 14px 16px}
+  .panel>h2{font-size:20px;max-width:calc(100% - 28px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sub{font-size:21px}
+  .bio{font-size:13px;line-height:1.65}
+  .photo{width:min(240px,70%)}
+  .cols{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .card{padding:14px}
+  .card h3{font-size:21px}
+  .bar{flex-direction:column;align-items:stretch}
+  .bar input{min-width:0;font-size:18px;padding:6px 10px}
+  .proj img{height:200px}
+  .nav{width:32px;height:46px;font-size:18px}
+  .lang{flex-direction:column;gap:12px}
+  .lang .card{min-width:0}
+  .btn{display:block;text-align:center;margin:10px 0 0;padding:6px 16px}
+  footer a{display:inline-block;margin:6px 10px}
+
+  /* línea de comandos */
+  #cmd input{font-size:18px;min-width:0}
+  #msg{font-size:15px}
+
+  /* pantalla de arranque */
+  #boot{padding:16px;font-size:14px}
+  .lg{font-size:13px}
+}
+
+@media(max-width:380px){
+  body{font-size:17px}
+  .brand{font-size:16px}
+  .tag{font-size:15px}
+  .panel>h2{font-size:18px}
+}
 </style>
 </head>
 <body>
@@ -116,6 +179,9 @@ footer a{margin:0 12px}
     <a href="#perfil">Perfil</a><a href="#estudios">Estudios</a><a href="#experiencia">Experiencia</a><a href="#certificados">Certificados</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a>
   </div>
   <span id="clock"></span>
+  <button id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+    <span></span><span></span><span></span>
+  </button>
 </div></nav>
 
 <main class="wrap">
@@ -363,6 +429,22 @@ const PROJ_EXTRA=["img/cascos.png","img/carrito.png","img/iniciaSesion.png","img
   let x0=null;car.addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});
   car.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(n+(dx<0?1:-1));x0=null});
   show(0);
+})();
+
+// ---------- MENÚ HAMBURGUESA ----------
+(()=>{
+  const burger=$("#burger"),menu=$("#menu");
+  const setMenu=open=>{
+    menu.classList.toggle("open",open);
+    burger.classList.toggle("open",open);
+    burger.setAttribute("aria-expanded",open);
+    burger.setAttribute("aria-label",open?"Cerrar menú":"Abrir menú");
+  };
+  burger.addEventListener("click",e=>{e.stopPropagation();setMenu(!menu.classList.contains("open"))});
+  menu.addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});
+  document.addEventListener("click",e=>{if(!e.target.closest("nav"))setMenu(false)});
+  addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
+  addEventListener("resize",()=>{if(innerWidth>800)setMenu(false)});
 })();
 </script>
 </body>
